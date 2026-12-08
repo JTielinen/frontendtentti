@@ -1,0 +1,64 @@
+<div class="box">
+  <h2>Ostoskori</h2>
+
+  <mat-card *ngFor="let b of books" style="margin-bottom: 10px; padding: 15px;">
+    <div style="display: flex; gap: 20px;">
+      <div>
+        <img [src]="b.src" width="80" /><br />
+        <button mat-mini-fab color="primary" (click)="vahenna(b)">-</button>
+        {{ b.quantity }}
+        <button mat-mini-fab color="primary" (click)="lisaa(b)">+</button>
+      </div>
+
+      <div>
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.type }}</p>
+        <p>{{ b.price }} €</p>
+        <p><mat-icon>local_shipping</mat-icon> Lähetetään 2-4 arkipäivässä.</p>
+      </div>
+    </div>
+  </mat-card>
+
+  <p><b>Yhteensä: {{ yhteensa }} €</b></p>
+
+  <hr />
+
+  <mat-form-field appearance="outline">
+    <mat-label>Etunimi*</mat-label>
+    <input matInput [(ngModel)]="etunimi" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Sukunimi*</mat-label>
+    <input matInput [(ngModel)]="sukunimi" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w100">
+    <mat-label>Osoite*</mat-label>
+    <input matInput [(ngModel)]="osoite" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Postinumero*</mat-label>
+    <input matInput [(ngModel)]="postinumero" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Kaupunki*</mat-label>
+    <input matInput [(ngModel)]="kaupunki" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w100">
+    <mat-label>Puhelinnumero (muodossa +358...)</mat-label>
+    <input matInput [(ngModel)]="puhelin" />
+  </mat-form-field>
+
+  <button
+    mat-flat-button
+    color="primary"
+    class="w100"
+    (click)="laheta()"
+    [disabled]="!etunimi || !sukunimi || !osoite || !postinumero || !kaupunki || !puhelinOk() || !ehdot || yhteensa === 0">
+    Kassalle
+  </button>
+</div>
