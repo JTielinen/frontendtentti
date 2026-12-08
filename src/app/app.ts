@@ -55,7 +55,6 @@ export class App {
       src: 'https://www.suomalainen.com/cdn/shop/files/9789511518624_1-tatu-ja-patu-syomaan.jpg'
     }
   ];
-
   yhteensa = 0;
 
   etunimi = '';
@@ -77,7 +76,6 @@ export class App {
       this.laske();
     }
   }
-
   laske() {
     this.yhteensa = 0;
     for (let i = 0; i < this.books.length; i++) {
@@ -89,7 +87,6 @@ export class App {
   puhelinOk() {
     return this.puhelin.startsWith('+358') && this.puhelin.length >= 11;
   }
-
   laheta() {
     console.log('Tilaus tehty:', {
       kirjat: this.books,

@@ -3,11 +3,9 @@
   margin: auto;
   padding: 15px;
 }
-
 .w100 {
   width: 100%;
 }
-
 mat-form-field {
   margin-right: 10px;
 }
